@@ -26,3 +26,5 @@ python3 install.py
 Dùng `py -3 install.py` trên Windows nếu có Python Launcher. Script cài vào thư mục `skills` của `CODEX_HOME` hoặc `~/.codex/skills`. Dùng `--dest` để chỉ định thư mục skill của AI agent khác. Nếu một skill cùng tên đã được chỉnh trên máy, trình cài báo đường dẫn để đối chiếu trước khi chép.
 
 Trong phiên AI mới, nêu việc bạn cần hoặc gọi trực tiếp skill trong bảng. Nếu đã thiết lập SFTP, chọn **`$kindle-epub-wifi`** rồi đính kèm sách. Với agent không hỗ trợ thư mục skills, đưa repo và yêu cầu agent mở đúng `SKILL.md` theo mục tiêu. Với việc nhiều bước, bắt đầu từ [kindle-toolkit](kindle-toolkit/SKILL.md).
+
+Ví dụ “Đây là máy tính mới. Tôi muốn chép EPUB vào KOReader qua Wi-Fi và không có cáp.” AI sẽ kiểm tra kết nối trên máy tính, hỏi về máy cũ nếu cần, rồi hướng dẫn từng bước qua SFTP hoặc Calibre theo điều kiện thực tế.

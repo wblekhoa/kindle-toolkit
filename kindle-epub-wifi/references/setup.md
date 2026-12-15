@@ -1,5 +1,19 @@
 # Thiết lập lần đầu hoặc đổi máy
 
+## Chọn cách kết nối
+
+Kiểm tra công cụ và thử cấu hình SFTP đã lưu trên máy tính trước. Nếu kết nối được, tiếp tục chép các EPUB đã chọn. Nếu chưa biết địa chỉ hoặc địa chỉ cũ timeout, chỉ nhờ người dùng làm bước đang cần trên Kindle. Ví dụ “Mở KOReader → bánh răng → Network → SSH server, bật server rồi gửi IP và cổng trong thông báo.” Khi nhận được thông tin, thử lại địa chỉ đó và đọc lỗi cụ thể trước khi đề nghị ghép khóa.
+
+Khi Kindle đã phản hồi nhưng máy mới cần ghép khóa, dùng câu trả lời đã có về máy cũ và cáp. Nếu còn thiếu, hỏi “Máy cũ từng kết nối với Kindle có còn dùng được không, hay bạn đang chỉ có máy mới?” rồi chọn một nhánh:
+
+| Tình huống | Việc tiếp theo |
+| --- | --- |
+| Có máy cũ và kênh SFTP vẫn hoạt động | Tạo khóa trên máy mới. Dùng kênh máy cũ để thêm khóa công khai và đối chiếu fingerprint. Nếu AI chỉ điều khiển được máy mới, hướng dẫn đúng thao tác cần làm trên máy cũ rồi tự thử lại từ máy mới. |
+| Chỉ có máy mới, người dùng chọn ghép SFTP qua USB | Nhờ cắm Kindle khi bước thêm khóa đã sẵn sàng. Khi thấy ổ Kindle, tự thêm khóa, rồi hướng dẫn tháo cáp an toàn, mở KOReader và bật SSH server. |
+| Chỉ có máy mới, muốn chép qua Wi-Fi ngay và dùng được Calibre | Đi tới [hướng dẫn Calibre không dây](../../kindle-library/references/calibre-wireless.md). Nhánh này không cần USB hay khóa SSH. |
+
+Nếu kênh kết nối đang lỗi, hướng dẫn một thao tác khắc phục và chờ dấu hiệu xác nhận. Tiếp tục kiểm tra hoặc chép sách từ đó. Với yêu cầu chỉ thiết lập, xác minh kết nối và thư mục trước khi mời người dùng đính kèm EPUB.
+
 ## Chuẩn bị máy cục bộ
 
 - Xác định hệ điều hành và phiên bản công cụ. Trên macOS, thử OpenSSH tích hợp và Python 3 đã cài. Trên Windows, kiểm tra OpenSSH Client và `py -3` hoặc `python`. Trên Linux, kiểm tra gói `openssh-client` hoặc gói OpenSSH client tương đương và Python 3. Dùng trình quản lý gói sẵn có hoặc bộ cài chính thức cho thành phần còn thiếu. Nếu hệ điều hành hiện yêu cầu cấp quyền, để người dùng xử lý lời nhắc đó.
@@ -9,7 +23,7 @@
 ## Ghép khóa cho máy mới
 
 1. Kiểm tra cấu hình Kindle chuyên dụng đã có. Nếu chưa có khóa dành riêng, tạo cặp ECDSA P-256 bằng `ssh-keygen -t ecdsa -b 256 -f <đường-dẫn-tệp-khóa-mới>`. Chọn tên chưa tồn tại và giữ khóa bí mật trên máy này. Nếu có passphrase, nạp khóa qua `ssh-agent` trước khi chạy script.
-2. Đưa một dòng từ file `.pub` vào `/mnt/us/koreader/settings/SSH/authorized_keys`. Kiểm tra đường dẫn trong mục **SSH public key** nếu vị trí khác. Giữ nguyên các dòng hiện có và tránh thêm lại cùng khóa. Nếu máy cũ còn kết nối đã xác thực, dùng kênh đó để thêm khóa công khai qua Wi-Fi. Nếu chưa có kênh đã xác thực, nhờ người dùng cắm USB một lần để thêm khóa tại `koreader/settings/SSH/authorized_keys` trên ổ Kindle. Thoát KOReader về thư viện Kindle gốc trước khi cắm lại nếu hệ điều hành chưa hiện ổ. Ngắt USB an toàn, mở lại KOReader và bật SSH server. Giữ **Login without password (DANGEROUS)** ở trạng thái tắt. [Ghép khóa công khai trong KOReader](https://github.com/koreader/koreader/wiki/SSH#secure-your-ssh-server-with-a-ecdsa-key-pair)
+2. Dùng nhánh SFTP đã chọn để thêm một dòng từ file `.pub` vào `/mnt/us/koreader/settings/SSH/authorized_keys`. Kiểm tra đường dẫn trong mục **SSH public key** nếu vị trí khác. Giữ nguyên các dòng hiện có và tránh thêm lại cùng khóa. Khi đi qua USB, dùng đường dẫn `koreader/settings/SSH/authorized_keys` trên ổ Kindle. Nếu hệ điều hành chưa hiện ổ, nhờ người dùng thoát KOReader về thư viện Kindle gốc rồi cắm lại. Giữ **Login without password (DANGEROUS)** ở trạng thái tắt. [Ghép khóa công khai trong KOReader](https://github.com/koreader/koreader/wiki/SSH#secure-your-ssh-server-with-a-ecdsa-key-pair)
 3. Tạo file `~/.ssh/kindle_epub_wifi.conf` riêng cho thiết bị. Thay IP và cổng bằng giá trị đã xác minh. Nếu dùng khóa hoặc file known hosts ở chỗ khác, điền đường dẫn thực tế.
 
    ```sshconfig
