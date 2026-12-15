@@ -1,17 +1,30 @@
-# Kindle EPUB qua Wi-Fi
+# Bộ skill Kindle
 
-Skill cho AI agent có terminal cục bộ. Thiết lập kết nối SFTP tới Kindle chạy KOReader, chép EPUB qua Wi-Fi và kiểm tra SHA-256 của từng tệp trên Kindle.
+Bộ công cụ cho AI agent có terminal cục bộ. Dùng cho Kindle gốc hoặc Kindle chạy KOReader.
+
+| Skill | Công việc |
+| --- | --- |
+| [kindle-toolkit](kindle-toolkit/SKILL.md) | Điều phối một yêu cầu có nhiều bước, từ kiểm tra máy tới chép sách. |
+| [kindle-device-readiness](kindle-device-readiness/SKILL.md) | Xác định model, firmware, trạng thái jailbreak hoặc launcher, sao lưu và khôi phục lỗi. |
+| [kindle-koreader-setup](kindle-koreader-setup/SKILL.md) | Chọn đúng bản KOReader, cài hoặc cập nhật trên máy đã hỗ trợ, kiểm tra Simple UI và plugin. |
+| [kindle-ui-customization](kindle-ui-customization/SKILL.md) | Thiết kế Home, Library, Collections, Stats, Frontlight, Night Mode, preset và màn hình ngủ. Kiểm tra trên E Ink. |
+| [kindle-library](kindle-library/SKILL.md) | Chọn kênh USB, Calibre, Send to Kindle hoặc SFTP và quản lý thư viện. |
+| [kindle-epub-wifi](kindle-epub-wifi/SKILL.md) | Ghép máy tính mới, chép EPUB trực tiếp và xác minh SHA-256 qua SFTP. |
+
+Phần jailbreak hỗ trợ đánh giá tình trạng thiết bị và chuẩn bị sao lưu. Luồng cài ứng dụng tiếp tục từ Kindle đã có môi trường tương thích.
 
 ## Cài trên máy mới
 
-Clone repo và đưa nguyên thư mục [kindle-epub-wifi](kindle-epub-wifi/) vào nơi lưu skill của AI agent. Với Codex, dùng thư mục skills của `CODEX_HOME` hoặc `~/.codex/skills/` nếu dùng vị trí mặc định. Nếu đang dùng một AI agent ngoài Codex, mở thư mục đã clone và yêu cầu agent đọc [SKILL.md](kindle-epub-wifi/SKILL.md).
+Clone repo rồi chạy lệnh sau từ thư mục gốc. Cần Python 3.9 trở lên.
 
-Mở một phiên mới trên máy có thể kết nối cùng mạng Wi-Fi với Kindle và gửi yêu cầu:
+```sh
+python3 install.py
+```
 
-> Dùng $kindle-epub-wifi để thiết lập chép EPUB lên Kindle của tôi qua Wi-Fi.
+Dùng `py -3 install.py` trên Windows nếu có Python Launcher. Script cài vào thư mục `skills` của `CODEX_HOME` hoặc `~/.codex/skills`. Dùng `--dest` để chỉ định thư mục skill của AI agent khác. Nếu một skill cùng tên đã được chỉnh trên máy, trình cài báo đường dẫn để đối chiếu trước khi chép.
 
-Lần đầu, hãy giữ KOReader mở và bật **Network → SSH server** khi agent cần kiểm tra kết nối. Nếu chưa ghép khóa và máy cũ chưa vào được Kindle, bạn có thể cần cắm USB một lần để thêm khóa công khai. Xem [hướng dẫn thiết lập](kindle-epub-wifi/references/setup.md).
+Mở phiên AI mới và nhập:
 
-## Chép sách
+> Dùng $kindle-toolkit để kiểm tra Kindle của tôi và thiết lập chép sách qua Wi-Fi.
 
-Sau khi ghép, chọn `$kindle-epub-wifi` và đính kèm các tệp EPUB muốn chép. Skill xác minh nội dung sau khi gửi, bỏ qua tệp giống hệt và giữ cả hai bản nếu cùng tên nhưng khác nội dung.
+Nếu máy đã ghép SFTP, chọn **`$kindle-epub-wifi`** rồi đính kèm EPUB. Nếu muốn dùng AI agent không hỗ trợ thư mục skills, cho agent đọc [kindle-toolkit/SKILL.md](kindle-toolkit/SKILL.md) cùng các thư mục trong repo.

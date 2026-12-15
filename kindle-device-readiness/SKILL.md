@@ -1,0 +1,13 @@
+---
+name: kindle-device-readiness
+description: Use to identify a Kindle model or firmware, assess the device's existing jailbreak or homebrew readiness, make a precise backup, or recover from a Kindle or KOReader startup issue.
+---
+
+# Kiểm tra và sao lưu Kindle
+
+1. Đọc Device Info trên Kindle hoặc thông tin từ kết nối/ổ USB đã xác minh. Ghi model và thế hệ chính xác, firmware nguyên chuỗi, dung lượng trống, trạng thái Kindle gốc, launcher và KOReader. Tránh dùng tên “Paperwhite” để suy ra thế hệ. Báo cáo không cần serial đầy đủ. [Nhận diện Kindle](https://digprjsurvey.amazon.com/csad/help/node/Tnx3eeuXDtZL0Q91ms)
+2. Phân biệt máy nguyên bản, máy có launcher xác nhận mở được, và trạng thái chưa xác minh. Một thư mục ứng dụng hay phiên bản firmware riêng lẻ chỉ là dấu hiệu. Kiểm tra bằng launcher đã có, hoặc mở KOReader và đọc phiên bản khi người dùng yêu cầu tiếp tục. Đánh giá jailbreak ở mức nhận diện và điều kiện tương thích. Với máy nguyên bản, dùng [luồng chép sách Kindle gốc](../kindle-library/SKILL.md), hoặc chuẩn bị phương án KOReader sau khi thiết bị có môi trường chạy phù hợp.
+3. Sao lưu đúng phạm vi trước khi thay đổi. Đối với cài hoặc nâng cấp KOReader, lưu cấu hình, plugin và user patches có chỉnh sửa, cùng mục launcher liên quan. Với thư viện, bảo toàn sách và sidecar `.sdr` cạnh sách. Với sửa giao diện nhỏ, sao lưu đúng tệp thay đổi. Lưu bản sao cục bộ có dấu thời gian, đọc lại và kiểm tra hash các tệp trọng yếu. Giữ thông tin xác thực và dữ liệu đọc bên ngoài repo dùng để chia sẻ. [Sao lưu KOReader](https://koreader.rocks/user_guide/)
+4. Khi KOReader lỗi khởi động, ghi lại lỗi hoặc xem crash log nếu có quyền truy cập. Nếu lỗi xuất hiện sau một thay đổi, khôi phục đúng plugin, bản vá hoặc cấu hình từ bản sao lưu rồi khởi động lại KOReader. Nếu máy đang treo ở giao diện Kindle, dùng quy trình restart theo model. Factory reset, nạp firmware hoặc xóa dữ liệu là quyết định riêng của người dùng. [Khởi động lại Kindle](https://digprjsurvey.amazon.com/csad/help/node/G9WDGDTCSDQMSU7Z)
+
+Bàn giao model, firmware, trạng thái đã thấy và thao tác hồi phục khả dụng. Tiếp tục sang [cài KOReader](../kindle-koreader-setup/SKILL.md) khi launcher hoặc môi trường tương thích đã được xác nhận.
