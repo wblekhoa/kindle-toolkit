@@ -1,0 +1,37 @@
+# Thiết lập lần đầu hoặc đổi máy
+
+## Chuẩn bị máy cục bộ
+
+- Xác định hệ điều hành và phiên bản công cụ. Trên macOS, thử OpenSSH tích hợp và Python 3 đã cài. Trên Windows, kiểm tra OpenSSH Client và `py -3` hoặc `python`. Trên Linux, kiểm tra gói `openssh-client` hoặc gói OpenSSH client tương đương và Python 3. Dùng trình quản lý gói sẵn có hoặc bộ cài chính thức cho thành phần còn thiếu. Nếu hệ điều hành hiện yêu cầu cấp quyền, để người dùng xử lý lời nhắc đó.
+- Chạy công cụ từ máy có quyền truy cập mạng cục bộ của Kindle. Nếu AI đang ở máy ảo hoặc phiên cloud không truy cập LAN, chuyển sang agent chạy trực tiếp trên máy người dùng.
+- Trên Kindle, mở KOReader và bật Wi-Fi trên cùng mạng với máy tính. Vào **bánh răng → Network → SSH server** và đọc IP/cổng đang hiển thị. Mặc định thường là `2222`, tài khoản trên Kindle là `root`. Dùng địa chỉ hiện tại của đúng thiết bị. [KOReader SSH](https://github.com/koreader/koreader/wiki/SSH)
+
+## Ghép khóa cho máy mới
+
+1. Kiểm tra cấu hình Kindle chuyên dụng đã có. Nếu chưa có khóa dành riêng, tạo cặp ECDSA P-256 bằng `ssh-keygen -t ecdsa -b 256 -f <đường-dẫn-tệp-khóa-mới>`. Chọn tên chưa tồn tại và giữ khóa bí mật trên máy này. Nếu có passphrase, nạp khóa qua `ssh-agent` trước khi chạy script.
+2. Đưa một dòng từ file `.pub` vào `/mnt/us/koreader/settings/SSH/authorized_keys`. Kiểm tra đường dẫn trong mục **SSH public key** nếu vị trí khác. Giữ nguyên các dòng hiện có và tránh thêm lại cùng khóa. Nếu máy cũ còn kết nối đã xác thực, dùng kênh đó để thêm khóa công khai qua Wi-Fi. Nếu chưa có kênh đã xác thực, nhờ người dùng cắm USB một lần để thêm khóa tại `koreader/settings/SSH/authorized_keys` trên ổ Kindle. Thoát KOReader về thư viện Kindle gốc trước khi cắm lại nếu hệ điều hành chưa hiện ổ. Ngắt USB an toàn, mở lại KOReader và bật SSH server. Giữ **Login without password (DANGEROUS)** ở trạng thái tắt. [Ghép khóa công khai trong KOReader](https://github.com/koreader/koreader/wiki/SSH#secure-your-ssh-server-with-a-ecdsa-key-pair)
+3. Tạo file `~/.ssh/kindle_epub_wifi.conf` riêng cho thiết bị. Thay IP và cổng bằng giá trị đã xác minh. Nếu dùng khóa hoặc file known hosts ở chỗ khác, điền đường dẫn thực tế.
+
+   ```sshconfig
+   Host kindle-koreader
+       HostName <IP-hien-tai>
+       Port 2222
+       User root
+       IdentityFile ~/.ssh/kindle_epub_wifi_ecdsa
+       IdentitiesOnly yes
+       UserKnownHostsFile ~/.ssh/kindle_epub_wifi_hosts
+       StrictHostKeyChecking yes
+   ```
+
+4. Đăng ký khóa máy chủ đã xác minh vào file known hosts riêng. Có thể lấy fingerprint đã ghép trên máy cũ bằng `ssh-keygen -lf <known-hosts-file>` và đối chiếu với khóa trả về từ IP/cổng hiện tại. Nếu chưa có bản ghi, nhờ người dùng xác nhận khóa qua một nguồn đáng tin cậy trước khi ghép. Nếu IP đổi nhưng fingerprint vẫn khớp, cập nhật địa chỉ và bản ghi cho IP mới. Nếu fingerprint lệch, xác minh lại Kindle và nguyên nhân thay đổi trước khi sửa bản ghi.
+5. Chạy `python3 scripts/kindle_transfer.py check`. Mở thư mục đích từ trình quản lý tệp nếu cần đối chiếu. Giữ cấu hình và khóa riêng trên máy đã ghép. Gói skill dùng để chia sẻ gồm hướng dẫn và script.
+
+## Khi công cụ báo lỗi
+
+| Lỗi | Xử lý |
+| --- | --- |
+| Timeout hoặc connection refused | Xác nhận Kindle đang thức, Wi-Fi và SSH server đang bật, IP/cổng đúng, và mạng cho phép hai thiết bị liên lạc. |
+| Permission denied (publickey) | Kiểm tra khóa được chọn, khóa công khai đúng trong tệp authorized_keys, và trạng thái ssh-agent nếu khóa có passphrase. |
+| Host key verification failed | Xác minh thiết bị và fingerprint trên kênh tin cậy để cập nhật đúng bản ghi. |
+| Thư mục đích thiếu hoặc không ghi được | Xem thư mục sách thực tế trong KOReader và dùng `--remote-dir` khi đã xác minh. |
+| SFTP thành công, Home chưa hiện sách | Mở thư mục sách trong trình quản lý tệp. Nếu cần làm mới danh sách, thử mở lại KOReader sau khi người dùng đã lưu trang đọc. [Chuyển tệp trong KOReader](https://koreader.rocks/user_guide/) |

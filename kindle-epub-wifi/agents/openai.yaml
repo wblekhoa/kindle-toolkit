@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kindle EPUB qua Wi-Fi"
+  short_description: "Thiết lập và chép EPUB vào KOReader qua Wi-Fi"
+  default_prompt: "Dùng $kindle-epub-wifi để chép các EPUB tôi đưa vào Kindle."
