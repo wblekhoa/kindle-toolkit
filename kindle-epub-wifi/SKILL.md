@@ -5,7 +5,7 @@ description: Use when setting up, migrating, or using SFTP to send EPUBs directl
 
 # Chép EPUB vào Kindle qua Wi-Fi
 
-Khi đích KOReader và kênh SFTP đã xác lập, đi thẳng tới kiểm tra kết nối. Các yêu cầu về Kindle gốc, Send to Kindle hoặc chọn giữa USB và Calibre thuộc [kindle-library](../kindle-library/SKILL.md).
+Khi đích KOReader và kênh SFTP đã xác lập, tự thử kết nối đã lưu trước. Với lần đầu, máy tính mới hoặc kết nối lỗi, dùng [luồng hỏi và hướng dẫn ghép máy](references/setup.md#chọn-cách-kết-nối). Nếu người dùng chỉ cần gửi sách không dây và chưa có cách ghép SFTP phù hợp, tiếp tục qua [Calibre trong kindle-library](../kindle-library/references/calibre-wireless.md).
 
 Với yêu cầu chép sách, hãy thực hiện trên máy cục bộ. Nhận đúng các EPUB người dùng đính kèm, kéo vào chat hoặc chỉ định bằng đường dẫn. Nếu tệp đính kèm chưa xuất hiện trên máy cục bộ, xác định cách lấy tệp qua công cụ của host. Một yêu cầu thiết lập chưa kèm EPUB vẫn có thể được hoàn thành tới bước xác minh kết nối.
 
