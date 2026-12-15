@@ -1,9 +1,11 @@
 ---
 name: kindle-epub-wifi
-description: Set up or use Wi-Fi transfer of EPUBs from a computer to a Kindle running KOReader. Use when the user asks to add books to their Kindle wirelessly, migrate the setup to a new computer, or supplies EPUBs with the intent to send them to the configured Kindle.
+description: Use when setting up, migrating, or using SFTP to send EPUBs directly to KOReader over Wi-Fi. Also applies to EPUB attachments in an active KOReader transfer workflow.
 ---
 
 # Chép EPUB vào Kindle qua Wi-Fi
+
+Khi đích KOReader và kênh SFTP đã xác lập, đi thẳng tới kiểm tra kết nối. Các yêu cầu về Kindle gốc, Send to Kindle hoặc chọn giữa USB và Calibre thuộc [kindle-library](../kindle-library/SKILL.md).
 
 Với yêu cầu chép sách, hãy thực hiện trên máy cục bộ. Nhận đúng các EPUB người dùng đính kèm, kéo vào chat hoặc chỉ định bằng đường dẫn. Nếu tệp đính kèm chưa xuất hiện trên máy cục bộ, xác định cách lấy tệp qua công cụ của host. Một yêu cầu thiết lập chưa kèm EPUB vẫn có thể được hoàn thành tới bước xác minh kết nối.
 

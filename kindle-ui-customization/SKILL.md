@@ -1,9 +1,11 @@
 ---
 name: kindle-ui-customization
-description: Use to design, theme, or customize Kindle KOReader and Simple UI, including Home, Library, Collections, Stats, paging, icons, Frontlight, Night Mode, reading presets, covers, sleep wallpapers, and E Ink ghosting.
+description: Use when designing, reviewing, or changing an existing KOReader or Simple UI interface or reading experience, including layout, tabs, icons, stats, presets, frontlight, Night Mode, screensavers, and E Ink refresh or ghosting.
 ---
 
 # Thiết kế và tùy biến giao diện Kindle
+
+Khi mục tiêu là rà soát hoặc đề xuất UX, dùng ảnh và trạng thái hiện tại để đưa phương án. Khi mục tiêu là sửa hoặc test, áp dụng đúng thay đổi và kiểm tra trong các trạng thái người dùng yêu cầu. Việc cài mới plugin thuộc [kindle-koreader-setup](../kindle-koreader-setup/SKILL.md).
 
 1. Xác định màn hình, hành động cần cải thiện và các trạng thái cần giữ. Chụp ảnh nền trước sửa, đọc phiên bản plugin, kích thước màn hình và nguồn cấu hình đang chạy. Kiểm tra cài đặt Simple UI và KOReader trước. Chỉnh bằng cài đặt, preset hoặc bản vá nhỏ khi đủ. Nếu cần sửa Lua của plugin, lấy đúng phiên bản đang chạy và giữ thay đổi hẹp. [Tài liệu Simple UI](https://simpleui.notion.site/main) · [KOReader User Patches](https://github.com/koreader/koreader/wiki/User-patches)
 2. Thiết kế theo giới hạn E Ink. Dùng cùng hệ nét icon, vùng chạm đủ rộng, phân cấp chữ rõ, khoảng thở quanh nhóm và khoảng đáy trước thanh số trang. Ưu tiên bố cục phân trang dễ đọc. Với tiếng Việt, thử tên sách dài và dấu tiếng Việt ở cỡ chữ thật. Các yêu cầu thường gặp có kiểm tra riêng ở [toàn bộ trạng thái giao diện](references/qa.md).
