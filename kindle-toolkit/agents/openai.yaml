@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bộ công cụ Kindle"
+  short_description: "Thiết lập, tùy biến và chép sách vào Kindle"
+  default_prompt: "Dùng $kindle-toolkit để kiểm tra Kindle và thiết lập chép sách qua Wi-Fi."
