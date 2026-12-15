@@ -1,9 +1,11 @@
 ---
 name: kindle-library
-description: Use to add or organize books on a Kindle, choose among Kindle stock USB or Send to Kindle and KOReader USB or Wi-Fi, repair missing books in the library, or verify local EPUB delivery.
+description: Use when choosing a Kindle book delivery method, sending to stock Kindle or transferring by USB or Calibre, organizing an existing library, or troubleshooting missing books. For an established KOReader EPUB-over-SFTP workflow, use kindle-epub-wifi.
 ---
 
 # Đưa sách vào Kindle và quản lý thư viện
+
+Chọn nhánh theo đích và kênh đã xác lập. “Send to Kindle” là luồng thư viện Kindle gốc. Khi người dùng muốn chép EPUB trực tiếp vào KOReader qua Wi-Fi hoặc đang tiếp tục một lượt gửi SFTP, chuyển ngay sang [kindle-epub-wifi](../kindle-epub-wifi/SKILL.md).
 
 1. Xác định đích là **Kindle gốc** hay **KOReader**. Tìm tệp người dùng đính kèm hoặc chọn, kiểm tra định dạng và giữ nguồn. Với EPUB, kiểm tra ZIP và mục bắt buộc của EPUB trước khi chuyển. Khi thiết bị có nhiều thư mục sách, xác minh đích trong trình quản lý tệp hoặc cấu hình của nó.
 2. Chọn kênh theo đích và ý định người dùng.

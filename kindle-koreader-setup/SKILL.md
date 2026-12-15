@@ -1,9 +1,11 @@
 ---
 name: kindle-koreader-setup
-description: Use to install, update, repair, or verify KOReader, Simple UI, or another supported KOReader plugin on a Kindle with an existing compatible launcher or KOReader installation.
+description: Use when installing, updating, or repairing the KOReader application or supported plugins such as Simple UI on a Kindle with a compatible runtime. For changing the appearance or behavior of an installed UI, use kindle-ui-customization.
 ---
 
 # Cài và bảo trì KOReader
+
+“Cài Simple UI” cần xử lý gói plugin. “Chỉnh Simple UI” khi plugin đang chạy thuộc [kindle-ui-customization](../kindle-ui-customization/SKILL.md). Nếu chỉ thay đổi giao diện, giữ nguyên phiên bản ứng dụng trừ khi phát hiện phụ thuộc bắt buộc.
 
 1. Đọc model, firmware, launcher và phiên bản KOReader hiện tại. Nếu còn thiếu hoặc máy chưa xác nhận chạy được ứng dụng, dùng [kindle-device-readiness](../kindle-device-readiness/SKILL.md). Nếu KOReader chạy ổn và yêu cầu là chép sách hay chỉnh giao diện, đi thẳng tới skill đó.
 2. Chọn bản phát hành KOReader ổn định khớp **model và ABI firmware**. Dùng bảng hiện hành của upstream. Những họ gói từng dùng gồm `kindle-legacy`, `kindle`, `kindlepw2` và `kindlehf`. Khi nâng cấp, so sánh với họ gói đã cài. Kiểm tra checksum do upstream công bố nếu có. [Bảng chọn gói Kindle](https://github.com/koreader/koreader/wiki/Installation-on-Kindle-devices#err-there-are-four-kindle-packages-to-choose-from-which-do-i-pick) · [KOReader Releases](https://github.com/koreader/koreader/releases)

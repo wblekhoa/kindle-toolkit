@@ -1,9 +1,11 @@
 ---
 name: kindle-device-readiness
-description: Use to identify a Kindle model or firmware, assess the device's existing jailbreak or homebrew readiness, make a precise backup, or recover from a Kindle or KOReader startup issue.
+description: Use when identifying a Kindle model or firmware, checking existing jailbreak or launcher readiness, backing up before changes, or recovering a Kindle or launcher that fails to start.
 ---
 
 # Kiểm tra và sao lưu Kindle
+
+Với lỗi khởi động thiết bị hoặc launcher, kiểm tra và sao lưu tại đây trước. Nếu Kindle khởi động bình thường và người dùng đã xác định cần cài hoặc cập nhật gói KOReader/plugin, chuyển sang [kindle-koreader-setup](../kindle-koreader-setup/SKILL.md).
 
 1. Đọc Device Info trên Kindle hoặc thông tin từ kết nối/ổ USB đã xác minh. Ghi model và thế hệ chính xác, firmware nguyên chuỗi, dung lượng trống, trạng thái Kindle gốc, launcher và KOReader. Tránh dùng tên “Paperwhite” để suy ra thế hệ. Báo cáo không cần serial đầy đủ. [Nhận diện Kindle](https://digprjsurvey.amazon.com/csad/help/node/Tnx3eeuXDtZL0Q91ms)
 2. Phân biệt máy nguyên bản, máy có launcher xác nhận mở được, và trạng thái chưa xác minh. Một thư mục ứng dụng hay phiên bản firmware riêng lẻ chỉ là dấu hiệu. Kiểm tra bằng launcher đã có, hoặc mở KOReader và đọc phiên bản khi người dùng yêu cầu tiếp tục. Đánh giá jailbreak ở mức nhận diện và điều kiện tương thích. Với máy nguyên bản, dùng [luồng chép sách Kindle gốc](../kindle-library/SKILL.md), hoặc chuẩn bị phương án KOReader sau khi thiết bị có môi trường chạy phù hợp.
