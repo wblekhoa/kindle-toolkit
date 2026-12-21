@@ -1,9 +1,11 @@
 ---
 name: kindle-device-readiness
-description: Use when identifying a Kindle model or firmware, checking existing jailbreak or launcher readiness, backing up before changes, or recovering a Kindle or launcher that fails to start.
+description: Use when identifying a Kindle model or firmware, checking existing jailbreak or launcher readiness, backing up before changes, diagnosing freezes, unresponsive touch or battery drain after wake, or recovering a Kindle or launcher that fails to start.
 ---
 
 # Kiểm tra và sao lưu Kindle
+
+Khi Kindle đã hiện trang đọc nhưng không nhận chạm, dùng [chẩn đoán sau khi ngủ](references/wake.md) và chạy công cụ chỉ đọc trước khi sửa. Đối chiếu thời điểm xảy ra với nhật ký nguồn và Wi-Fi.
 
 Với lỗi khởi động thiết bị hoặc launcher, kiểm tra và sao lưu tại đây trước. Nếu Kindle khởi động bình thường và người dùng đã xác định cần cài hoặc cập nhật gói KOReader/plugin, chuyển sang [kindle-koreader-setup](../kindle-koreader-setup/SKILL.md).
 

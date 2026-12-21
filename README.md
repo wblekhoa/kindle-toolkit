@@ -12,6 +12,8 @@ A set of skills for AI agents with access to a local terminal. Describe what you
 | Match the Frontlight slider background to the menu in Night Mode. | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
 | Deliver an EPUB to a stock Kindle using Send to Kindle. | [kindle-library](kindle-library/SKILL.md) |
 | Pair a new computer and transfer EPUBs to KOReader over SFTP. | [kindle-epub-wifi](kindle-epub-wifi/SKILL.md) |
+| Diagnose a Kindle that stops responding after waking up. | [Read-only checks](kindle-device-readiness/references/wake.md) |
+| Prepare Paperwhite 3 fixes while keeping custom menus. | [KOReader maintenance](kindle-koreader-setup/references/pw3.md) |
 
 Jailbreak readiness covers checking the device's current state and preparing a backup. App installation starts once the Kindle has a compatible environment.
 

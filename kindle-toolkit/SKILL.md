@@ -10,6 +10,7 @@ Xác định kết quả muốn đạt và đích hiện tại từ lời yêu c
 | Mục tiêu hoặc tình huống | Skill bắt đầu |
 | --- | --- |
 | Nhận diện model, kiểm tra firmware/trạng thái jailbreak, sao lưu, hoặc máy/launcher chưa khởi động được | [kindle-device-readiness](../kindle-device-readiness/SKILL.md) |
+| Kindle hiện trang đọc sau khi thức nhưng mất cảm ứng, đứng máy hoặc hao pin | [kindle-device-readiness](../kindle-device-readiness/SKILL.md) |
 | Cài hoặc cập nhật KOReader, Simple UI hay plugin trên máy có môi trường tương thích | [kindle-koreader-setup](../kindle-koreader-setup/SKILL.md) |
 | Thiết kế hoặc chỉnh bố cục, màu, icon, preset đọc, Frontlight, màn hình ngủ hoặc refresh E Ink | [kindle-ui-customization](../kindle-ui-customization/SKILL.md) |
 | Chép qua USB, dùng Send to Kindle hoặc Calibre, chọn kênh khi chưa rõ trình đọc, tìm hoặc tổ chức sách | [kindle-library](../kindle-library/SKILL.md) |

@@ -12,6 +12,8 @@ Bộ công cụ cho AI agent có terminal cục bộ. Mô tả kết quả bạn
 | “Chỉnh thanh Frontlight để đồng màu trong Night Mode.” | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
 | “Đưa EPUB này vào Kindle gốc qua Send to Kindle.” | [kindle-library](kindle-library/SKILL.md) |
 | “Ghép Mac mới rồi chép EPUB vào KOReader qua SFTP.” | [kindle-epub-wifi](kindle-epub-wifi/SKILL.md) |
+| Kindle thức dậy nhưng không nhận chạm. | [Chẩn đoán chỉ đọc](kindle-device-readiness/references/wake.md) |
+| Sửa lỗi tự ngủ và Wi-Fi, giữ giao diện riêng trên Paperwhite 3. | [Bảo trì KOReader](kindle-koreader-setup/references/pw3.md) |
 
 Phần jailbreak hỗ trợ đánh giá tình trạng thiết bị và chuẩn bị sao lưu. Luồng cài ứng dụng tiếp tục từ Kindle đã có môi trường tương thích.
 
