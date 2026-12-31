@@ -51,6 +51,17 @@ python3 install.py --dest ~/.claude/skills
 
 Agent khác cũng làm như vậy với thư mục skill của mình. Trên Windows, dùng `py -3 install.py` nếu có Python Launcher. Nếu một skill cùng tên đã được chỉnh trên máy, trình cài báo đường dẫn để đối chiếu trước khi chép.
 
+### Cập nhật
+
+Trong thư mục `kindle-toolkit`:
+
+```sh
+git pull
+python3 install.py --update
+```
+
+Với Claude Code, thêm `--dest ~/.claude/skills`. Skill nào khác bản mới sẽ được chuyển vào `kindle-toolkit-backups`, cạnh thư mục skills, trước khi cài bản mới. Kết nối đã ghép với Kindle được giữ nguyên.
+
 ## Cách dùng
 
 Trong phiên AI mới, nêu việc bạn cần hoặc gọi trực tiếp skill trong bảng. Nếu đã thiết lập SFTP, chọn **`$kindle-epub-wifi`** rồi đính kèm sách. Với agent không hỗ trợ thư mục skills, đưa repo và yêu cầu agent mở đúng `SKILL.md` theo mục tiêu. Với việc nhiều bước, bắt đầu từ [kindle-toolkit](kindle-toolkit/SKILL.md).

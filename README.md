@@ -51,6 +51,17 @@ python3 install.py --dest ~/.claude/skills
 
 Other agents work the same way with their own skills folder. On Windows, use `py -3 install.py` if the Python Launcher is available. If a skill with the same name has local changes, the installer reports its path so you can review it before replacing it.
 
+### Update
+
+From the `kindle-toolkit` folder:
+
+```sh
+git pull
+python3 install.py --update
+```
+
+For Claude Code, add `--dest ~/.claude/skills`. Skills that differ are moved to `kindle-toolkit-backups`, next to the skills folder, before the new version is installed. Your Kindle pairing stays in place.
+
 ## Use it
 
 In a new agent session, describe your goal or invoke a skill from the table directly. If SFTP is already configured, select **`$kindle-epub-wifi`** and attach your books. If your agent does not support installed skills, share this repository and ask it to read the appropriate `SKILL.md` for your goal. For tasks that need several steps, start with [kindle-toolkit](kindle-toolkit/SKILL.md).
