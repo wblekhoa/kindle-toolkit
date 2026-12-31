@@ -2,11 +2,16 @@
 """Check a pinned KOReader SSH connection and send verified EPUBs over SFTP."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import errno
 import hashlib
+import ipaddress
+import json
 from pathlib import Path, PurePosixPath
 import re
 import shlex
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -16,6 +21,65 @@ import zipfile
 
 class TransferError(Exception):
     pass
+
+
+# The saved address no longer leads to the paired Kindle: it is asleep, moved, or another device took the address.
+LOST = re.compile(r"timed out|hết thời gian chờ|no route to host|connection refused|host is down|unreachable|"
+                  r"could not resolve|connection reset|connection closed|host key verification failed|"
+                  r"identification has changed", re.I)
+
+
+def local_addresses():
+    """This computer's own addresses on private networks."""
+    command = {"win32": ["ipconfig"], "linux": ["ip", "-4", "addr"]}.get(sys.platform, ["ifconfig"])
+    try:
+        text = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=10).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        text = ""
+    found = re.findall(r"(?:inet (?:addr:)?|IPv4[^:\n]*:\s*)(\d+\.\d+\.\d+\.\d+)", text)
+    own = map(ipaddress.ip_address, dict.fromkeys(found))
+    return [a for a in own if a.is_private and not a.is_loopback and not a.is_link_local]
+
+
+def probe(address, port):
+    """Return (state, banner). 'open' is an SSH server, 'alive' is a device that answered without one."""
+    try:
+        with socket.create_connection((address, port), timeout=1.5) as link:
+            link.settimeout(3)
+            try:
+                banner = link.recv(64).decode("ascii", errors="replace").strip()
+            except OSError:
+                banner = ""
+        return ("open", banner) if banner.startswith("SSH-") else ("alive", "")
+    except OSError as exc:
+        return ("alive" if exc.errno in (errno.ECONNREFUSED, getattr(errno, "WSAECONNREFUSED", -1)) else "silent"), ""
+
+
+def scan(port):
+    """Return the SSH servers on this port, and whether any other device answered. Looks at /24 private networks only."""
+    own = local_addresses()
+    networks = list(dict.fromkeys(ipaddress.ip_network(f"{address}/24", strict=False) for address in own))[:4]
+    # This computer always answers itself, which would hide a blocked Local Network permission.
+    addresses = [str(host) for network in networks for host in network.hosts() if host not in own]
+    if not addresses:
+        raise TransferError("Máy tính chưa có địa chỉ trong mạng Wi-Fi nội bộ.")
+    with ThreadPoolExecutor(max_workers=64) as pool:
+        results = list(pool.map(lambda address: probe(address, port), addresses))
+    servers = [(address, banner) for address, (state, banner) in zip(addresses, results) if state == "open"]
+    return servers, any(state != "silent" for state, _ in results)
+
+
+def not_found(port, answered):
+    steps = [f"Không thấy Kindle nào mở cổng {port} trên mạng này. Kiểm tra lần lượt:"]
+    if not answered and sys.platform == "darwin":
+        steps.append("- Không thiết bị nào trả lời. Có thể macOS đang chặn: System Settings → Privacy & Security → "
+                     "Local Network, bật cho ứng dụng đang chạy AI, rồi mở lại ứng dụng đó.")
+    elif not answered:
+        steps.append("- Không thiết bị nào trả lời. Kiểm tra tường lửa, VPN và chế độ cách ly thiết bị của Wi-Fi.")
+    steps += ["- Kindle đang sáng màn hình, đang mở KOReader và cùng mạng Wi-Fi với máy tính (không phải mạng khách).",
+              "- KOReader → bánh răng → Network → SSH server: tắt, đợi 3 giây rồi bật lại. "
+              "Dấu tích có thể vẫn hiện khi server đã dừng."]
+    return "\n".join(steps)
 
 
 def run(command, *, input_text=None, timeout=20):
@@ -59,13 +123,70 @@ def validate_epub(path):
 class Kindle:
     def __init__(self, options):
         self.host = options.host
+        self.config = options.config.expanduser()
+        self.memory = self.config.with_name(self.config.name + ".address.json")
         self.directory = PurePosixPath(options.remote_dir)
         self.options = [
-            "-F", str(options.config.expanduser()),
+            "-F", str(self.config),
             "-o", "BatchMode=yes",
             "-o", "StrictHostKeyChecking=yes",
             "-o", "ConnectTimeout=5",
         ]
+        self.base = list(self.options)
+
+    def settings(self):
+        text = run(["ssh", "-G", "-F", str(self.config), self.host])
+        return dict(line.split(" ", 1) for line in text.splitlines() if " " in line)
+
+    def use(self, address, settings):
+        """Point at a new address while still demanding the host key pinned when the Kindle was paired."""
+        name, port = settings["hostname"], settings.get("port", "22")
+        pinned = settings.get("hostkeyalias") or (name if port == "22" else f"[{name}]:{port}")
+        self.options = [*self.base, "-o", f"HostName={address}", "-o", f"HostKeyAlias={pinned}", "-o", "CheckHostIP=no"]
+
+    def remembered(self):
+        try:
+            return str(ipaddress.ip_address(json.loads(self.memory.read_text(encoding="utf-8"))[self.host]))
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+
+    def remember(self, address):
+        try:
+            self.memory.write_text(json.dumps({self.host: address}), encoding="utf-8")
+        except OSError as exc:
+            print(f"Chưa lưu được địa chỉ mới. {exc}", file=sys.stderr)
+
+    def connect(self):
+        """Try the last address that worked, then the configured one, then look for the paired Kindle on this network."""
+        if not self.config.is_file():
+            raise TransferError(f"Chưa có cấu hình {self.config}. Ghép máy theo references/setup.md.")
+        settings = self.settings()
+        for address in dict.fromkeys(filter(None, (self.remembered(), settings["hostname"]))):
+            self.use(address, settings)
+            try:
+                return self.check()
+            except TransferError as exc:
+                if not LOST.search(str(exc)):
+                    raise
+        port = int(settings.get("port", "22"))
+        print("Địa chỉ đã lưu không phản hồi. Đang tìm Kindle trên mạng này…", file=sys.stderr)
+        servers, answered = scan(port)
+        for address, _ in servers:
+            self.use(address, settings)
+            try:
+                self.check()
+            except TransferError as exc:
+                # A different device fails the pinned host key check, before any login is attempted.
+                if LOST.search(str(exc)):
+                    continue
+                raise
+            self.remember(address)
+            print(f"Đã thấy đúng Kindle đã ghép tại {address}.", file=sys.stderr)
+            return None
+        if servers:
+            raise TransferError("Có thiết bị mở cổng " + str(port) + " (" + ", ".join(a for a, _ in servers) +
+                                ") nhưng khóa không khớp Kindle đã ghép. Đối chiếu fingerprint trước khi ghép lại.")
+        raise TransferError(not_found(port, answered))
 
     def ssh(self, command, *, timeout=20):
         return run(["ssh", "-T", *self.options, self.host, command], timeout=timeout)
@@ -148,6 +269,8 @@ def main():
     parser.add_argument("--remote-dir", default="/mnt/us/documents/EPUB")
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("check")
+    find = commands.add_parser("find", help="List SSH servers on this Wi-Fi, for pairing. No login is attempted.")
+    find.add_argument("--port", type=int, default=2222)
     send = commands.add_parser("send")
     send.add_argument("files", type=Path, nargs="+")
     options = parser.parse_args()
@@ -156,9 +279,20 @@ def main():
     remote = PurePosixPath(options.remote_dir)
     if not remote.is_absolute() or remote == PurePosixPath("/") or ".." in remote.parts or re.search(r"[\x00-\x1f\x7f]", options.remote_dir):
         parser.error("--remote-dir phải là đường dẫn tuyệt đối tới thư mục sách.")
+    if options.action == "find":
+        try:
+            servers, answered = scan(options.port)
+        except TransferError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        for address, banner in servers:
+            print(f"{address}:{options.port} {banner}")
+        if not servers:
+            print(not_found(options.port, answered), file=sys.stderr)
+        return int(not servers)
     kindle = Kindle(options)
     try:
-        kindle.check()
+        kindle.connect()
     except TransferError as exc:
         print(f"Chưa kết nối được với thư mục EPUB. {exc}", file=sys.stderr)
         return 1

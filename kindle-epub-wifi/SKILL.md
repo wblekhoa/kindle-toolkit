@@ -11,6 +11,8 @@ Với yêu cầu chép sách, hãy thực hiện trên máy cục bộ. Nhận �
 
 1. Dùng `ssh`, `sftp` và Python 3.9+ sẵn có. Thử cấu hình Kindle riêng trong `~/.ssh/kindle_epub_wifi.conf`, alias `kindle-koreader`. Nếu đã có cấu hình cũ, ví dụ `~/.ssh/koreader_kindle_sftp.conf`, xác minh đích rồi tái sử dụng bằng `--config`. Đọc [Thiết lập lần đầu](references/setup.md) khi thiếu công cụ, chưa có cấu hình, kết nối lỗi hoặc cần ghép khóa.
 2. Từ thư mục skill, chạy `python3 scripts/kindle_transfer.py check` để xác minh máy đích và thư mục ghi được. Trên Windows, dùng `py -3` nếu đó là launcher có sẵn. Mặc định thư mục sách là `/mnt/us/documents/EPUB`. Dùng `--remote-dir` nếu thiết bị đã được xác minh dùng thư mục khác.
+
+   IP của Kindle thường đổi khi đổi mạng hoặc router cấp lại. Khi địa chỉ đã lưu không phản hồi, cả `check` và `send` tự tìm Kindle đã ghép trên mạng hiện tại bằng khóa máy chủ đã ghim, rồi nhớ địa chỉ mới. Đừng hỏi người dùng IP trước khi lệnh này báo không tìm thấy. Khi không thấy, chuyển đúng các bước lệnh in ra cho người dùng, làm từng bước một và thử lại sau mỗi bước.
 3. Chép những EPUB đã được chỉ định bằng lệnh sau. Thêm `--config`, `--host`, `--remote-dir` trước `send` khi cần. Giữ mỗi đường dẫn có khoảng trắng trong dấu ngoặc kép.
 
    ```sh

@@ -2,7 +2,15 @@
 
 ## Chọn cách kết nối
 
-Kiểm tra công cụ và thử cấu hình SFTP đã lưu trên máy tính trước. Nếu kết nối được, tiếp tục chép các EPUB đã chọn. Nếu chưa biết địa chỉ hoặc địa chỉ cũ timeout, chỉ nhờ người dùng làm bước đang cần trên Kindle. Ví dụ “Mở KOReader → bánh răng → Network → SSH server, bật server rồi gửi IP và cổng trong thông báo.” Khi nhận được thông tin, thử lại địa chỉ đó và đọc lỗi cụ thể trước khi đề nghị ghép khóa.
+Kiểm tra công cụ và thử cấu hình SFTP đã lưu trên máy tính trước. Nếu kết nối được, tiếp tục chép các EPUB đã chọn. Máy đã ghép mà đổi IP thì `check` tự tìm lại, không cần hỏi IP.
+
+Khi ghép lần đầu, nhờ người dùng một việc: “Mở KOReader → bánh răng → Network → SSH server, bật server và giữ màn hình sáng.” Sau đó tự tìm địa chỉ bằng lệnh dưới đây. Lệnh chỉ dò một cổng trong mạng nội bộ và không đăng nhập.
+
+```sh
+python3 scripts/kindle_transfer.py find
+```
+
+SSH server của KOReader thường hiện `dropbear`. Nếu có nhiều kết quả, đối chiếu với **Network → Network info** trên Kindle. Chỉ hỏi IP khi lệnh không thấy máy nào và các bước nó gợi ý đã thử xong. Đọc lỗi cụ thể trước khi đề nghị ghép khóa.
 
 Khi Kindle đã phản hồi nhưng máy mới cần ghép khóa, dùng câu trả lời đã có về máy cũ và cáp. Nếu còn thiếu, hỏi “Máy cũ từng kết nối với Kindle có còn dùng được không, hay bạn đang chỉ có máy mới?” rồi chọn một nhánh:
 
@@ -44,7 +52,10 @@ Nếu kênh kết nối đang lỗi, hướng dẫn một thao tác khắc phụ
 
 | Lỗi | Xử lý |
 | --- | --- |
-| Timeout hoặc connection refused | Xác nhận Kindle đang thức, Wi-Fi và SSH server đang bật, IP/cổng đúng, và mạng cho phép hai thiết bị liên lạc. |
+| `No route to host` trên macOS dù cùng mạng | macOS có thể đang chặn ứng dụng chạy AI. Mở **System Settings → Privacy & Security → Local Network**, bật cho ứng dụng đó (Codex có thể hiện tên ChatGPT), rồi mở lại ứng dụng. |
+| Timeout hoặc connection refused | Giữ Kindle sáng màn hình. Trong KOReader, tắt **SSH server**, đợi 3 giây rồi bật lại, vì dấu tích có thể vẫn hiện khi server đã dừng. Kiểm tra hai máy cùng mạng, không phải mạng khách. |
+| IP đổi liên tục | Script tự tìm lại. Nếu muốn cố định, đặt địa chỉ dành riêng (DHCP reservation) cho Kindle trong router. |
+| Cắm USB nhưng máy tính không thấy ổ Kindle | Rút cáp, thoát hẳn KOReader về thư viện Kindle gốc, rồi cắm lại tới khi Kindle hiện **USB Drive Mode**. |
 | Permission denied (publickey) | Kiểm tra khóa được chọn, khóa công khai đúng trong tệp authorized_keys, và trạng thái ssh-agent nếu khóa có passphrase. |
 | Host key verification failed | Xác minh thiết bị và fingerprint trên kênh tin cậy để cập nhật đúng bản ghi. |
 | Thư mục đích thiếu hoặc không ghi được | Xem thư mục sách thực tế trong KOReader và dùng `--remote-dir` khi đã xác minh. |
