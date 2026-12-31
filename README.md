@@ -1,16 +1,18 @@
-<img src="assets/cover.png" alt="Illustration: a chat request to send a book to a Kindle, beside a drawn e-reader showing the first page of Moby-Dick" width="100%">
+<img src="assets/cover.png" alt="Illustration: a chat request to change the home screen layout on a Kindle, beside a drawn e-reader showing the first page of Moby-Dick" width="100%">
 
 # Kindle Toolkit
 
 **English** · [Tiếng Việt](README.vi.md)
 
-Say what you want in plain words, and your AI agent sets up your Kindle, sends books to it over Wi-Fi or finds out why it stopped responding. It works with a stock Kindle and with [KOReader](https://github.com/koreader/koreader), a free reading app.
+Say what you want in plain words, and your AI agent sets up your Kindle, customizes its reading interface, finds out why it stopped responding or sends books to it over Wi-Fi. Setup and customization work through [KOReader](https://github.com/koreader/koreader), a free reading app. On a stock Kindle, it can check the device and send books.
 
 ## Try asking
 
-- "Send this EPUB to my Kindle."
+- "KOReader is running. Install Simple UI for me."
+- "Change the icons and layout on my home screen."
 - "Does my Kindle already have a launcher?"
 - "My Kindle wakes up but ignores touch. What's wrong?"
+- "Send this EPUB to my Kindle."
 
 You need an AI agent that can run commands on your computer, such as Codex or Claude Code.
 
@@ -21,7 +23,7 @@ You need an AI agent that can run commands on your computer, such as Codex or Cl
 | Set up a Kindle from scratch for reading and transferring books over Wi-Fi. | [kindle-toolkit](kindle-toolkit/SKILL.md) |
 | Check the firmware version and see whether the Kindle already has a launcher. | [kindle-device-readiness](kindle-device-readiness/SKILL.md) |
 | Install or update Simple UI on a Kindle that already runs KOReader. | [kindle-koreader-setup](kindle-koreader-setup/SKILL.md) |
-| Match the Frontlight slider background to the menu in Night Mode. | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
+| Customize layout, tabs, icons, reading presets, Frontlight, Night Mode and the sleep screen in KOReader or Simple UI. | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
 | Deliver an EPUB to a stock Kindle using Send to Kindle. | [kindle-library](kindle-library/SKILL.md) |
 | Pair a new computer and transfer EPUBs to KOReader over SFTP. | [kindle-epub-wifi](kindle-epub-wifi/SKILL.md) |
 | Diagnose a Kindle that stops responding after waking up. | [Read-only checks](kindle-device-readiness/references/wake.md) |

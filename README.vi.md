@@ -1,16 +1,18 @@
-<img src="assets/cover.vi.png" alt="Hình minh hoạ: lời nhắn nhờ gửi sách vào Kindle, bên cạnh máy đọc sách vẽ tay đang mở trang đầu Moby-Dick" width="100%">
+<img src="assets/cover.vi.png" alt="Hình minh hoạ: lời nhắn nhờ đổi bố cục trang chủ trên Kindle, bên cạnh máy đọc sách vẽ tay đang mở trang đầu Moby-Dick" width="100%">
 
 # Bộ skill Kindle
 
 [English](README.md) · **Tiếng Việt**
 
-Bạn nói điều mình cần, AI agent sẽ thiết lập Kindle, gửi sách qua Wi-Fi hoặc tìm lý do máy không phản hồi. Dùng được với Kindle gốc và với [KOReader](https://github.com/koreader/koreader), một ứng dụng đọc sách miễn phí.
+Bạn nói điều mình cần, AI agent sẽ thiết lập Kindle, tuỳ biến giao diện đọc, tìm lý do máy không phản hồi hoặc gửi sách qua Wi-Fi. Phần thiết lập và tuỳ biến chạy qua [KOReader](https://github.com/koreader/koreader), một ứng dụng đọc sách miễn phí. Với Kindle gốc, AI kiểm tra máy và gửi sách.
 
 ## Thử hỏi
 
-- "Gửi EPUB này vào Kindle của tôi."
+- "KOReader đang chạy. Cài Simple UI giúp tôi."
+- "Đổi icon và bố cục trang chủ giúp tôi."
 - "Kindle của tôi có launcher chưa?"
 - "Kindle thức dậy nhưng không nhận chạm. Bị sao vậy?"
+- "Gửi EPUB này vào Kindle của tôi."
 
 Bạn cần một AI agent chạy được lệnh trên máy tính, như Codex hoặc Claude Code.
 
@@ -21,7 +23,7 @@ Bạn cần một AI agent chạy được lệnh trên máy tính, như Codex h
 | “Thiết lập Kindle từ đầu để đọc và chép sách qua Wi-Fi.” | [kindle-toolkit](kindle-toolkit/SKILL.md) |
 | “Kiểm tra firmware và xem Kindle của tôi có launcher chưa.” | [kindle-device-readiness](kindle-device-readiness/SKILL.md) |
 | “KOReader đang chạy. Cài hoặc cập nhật Simple UI giúp tôi.” | [kindle-koreader-setup](kindle-koreader-setup/SKILL.md) |
-| “Chỉnh thanh Frontlight để đồng màu trong Night Mode.” | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
+| “Chỉnh bố cục, tab, icon, preset đọc, Frontlight, Night Mode và màn hình ngủ.” | [kindle-ui-customization](kindle-ui-customization/SKILL.md) |
 | “Đưa EPUB này vào Kindle gốc qua Send to Kindle.” | [kindle-library](kindle-library/SKILL.md) |
 | “Ghép Mac mới rồi chép EPUB vào KOReader qua SFTP.” | [kindle-epub-wifi](kindle-epub-wifi/SKILL.md) |
 | Kindle thức dậy nhưng không nhận chạm. | [Chẩn đoán chỉ đọc](kindle-device-readiness/references/wake.md) |
