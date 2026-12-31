@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# MIT, see LICENSE in the kindle-toolkit repository. The Simple UI code fragments quoted below stay under GPL-3.0-or-later:
+# https://github.com/doctorhetfield-cmd/simpleui.koplugin
 """Stage selected Paperwhite 3 fixes outside the device. Never install them automatically."""
 
 import argparse

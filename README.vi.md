@@ -57,4 +57,8 @@ Trong phiên AI mới, nêu việc bạn cần hoặc gọi trực tiếp skill 
 
 Ví dụ “Đây là máy tính mới. Tôi muốn chép EPUB vào KOReader qua Wi-Fi và không có cáp.” AI sẽ kiểm tra kết nối trên máy tính, hỏi về máy cũ nếu cần, rồi hướng dẫn từng bước qua SFTP hoặc Calibre theo điều kiện thực tế.
 
+## Giấy phép
+
+[MIT](LICENSE), trừ một phần: các đoạn mã của Simple UI được trích trong [prepare_pw3.py](kindle-koreader-setup/scripts/prepare_pw3.py) vẫn theo GPL-3.0-or-later của dự án đó. KOReader (AGPL-3.0) và Simple UI (GPL-3.0-or-later) là các dự án riêng, không đóng kèm ở đây. Công cụ cho Paperwhite 3 tải bản sửa của họ khi bạn chạy, và các tệp KOReader, Simple UI mà nó tạo ra giữ giấy phép gốc.
+
 <sub>Dự án không liên kết với Amazon. Kindle là nhãn hiệu của Amazon.com, Inc. hoặc các công ty liên kết. Máy trên ảnh bìa là hình vẽ.</sub>

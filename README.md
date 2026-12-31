@@ -57,4 +57,8 @@ In a new agent session, describe your goal or invoke a skill from the table dire
 
 For example, say “This is a new computer. I want to send EPUBs to KOReader over Wi-Fi, and I don't have a cable.” The agent will check the computer's connection, ask about your old computer if needed, and guide you through SFTP or Calibre, depending on what's available.
 
+## License
+
+[MIT](LICENSE), with one exception: the Simple UI code fragments quoted in [prepare_pw3.py](kindle-koreader-setup/scripts/prepare_pw3.py) stay under that project's GPL-3.0-or-later. KOReader (AGPL-3.0) and Simple UI (GPL-3.0-or-later) are separate projects and are not bundled here. The Paperwhite 3 tool downloads their fixes when you run it, and the KOReader and Simple UI files it produces keep their original licenses.
+
 <sub>Not affiliated with Amazon. Kindle is a trademark of Amazon.com, Inc. or its affiliates. The device on the cover is a drawing.</sub>
